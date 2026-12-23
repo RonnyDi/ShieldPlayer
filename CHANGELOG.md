@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 1.3.1
+
+* **Open source**: de broncode staat nu onder de MIT-licentie in
+  [ShieldPlayer-releases](https://github.com/RonnyDi/ShieldPlayer-releases),
+  met de licenties van de gebruikte onderdelen in `THIRD_PARTY_NOTICES.md`.
+  De releases worden voortaan ook daar gebouwd. Aan de app zelf verandert
+  niets.
+
 ## 1.3.0
 
 * **Acht nieuwe talen** voor de bediening: Deutsch, Español, Français,
