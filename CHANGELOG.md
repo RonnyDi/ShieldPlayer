@@ -1,0 +1,73 @@
+# Wijzigingen
+
+## 1.3.0
+
+* **Acht nieuwe talen** voor de bediening: Deutsch, Español, Français,
+  Italiano, Polski, Português (Brasil), Português (Portugal) en Svenska, naast
+  English en Nederlands. Automatisch kiest Portugees per regio (Portugal of
+  Brazilië).
+* **Taalkeuze als menu**: Taal bij Instellingen opent een lijst met alle talen
+  in plaats van bij elke klik door te schuiven.
+* Enkele labels in de zijbalk ingekort zodat ze passen (Nederlands: "Muziek
+  vernieuwen" en "Netwerkmap…").
+* Het **diagnose-logboek** is weggehaald; het diende alleen om de Google
+  TV-kaart te onderzoeken.
+
+## 1.2.0
+
+* **Engels als standaardtaal.** De app volgt de taal van de Shield; staat die
+  op een taal die de app niet kent, dan is alles in het Engels (was:
+  Nederlands). De banner op het startscherm zegt nu "MUSIC · RADIO".
+* **Taalkeuze** bij Instellingen in de zijbalk: Automatisch (taal van de
+  Shield), English of Nederlands.
+
+## 1.1.1
+
+* **Eigen icoon**: een metalen schild met een groene golf, als app-icoon, als
+  banner op het startscherm en op het opstartscherm (in plaats van de
+  standaardafbeeldingen van Capacitor). Het origineel staat in `docs/art/`.
+
+## 1.1.0
+
+* **Internetradio** (Radio in de zijbalk): zenders zoeken, Populair, per land
+  en per genre uit de vrije zendergids van radio-browser.info; Mijn zenders,
+  Recent beluisterd en een zender toevoegen met het adres van de stream
+  (ook `.pls`/`.m3u`). Toont het nummer dat de zender meldt, ook op de
+  Google TV-kaart. Speelt ook `http://`- en HLS-streams.
+* De proef met "Weergeven vóór andere apps" (voor Openen op de kaart) is weer
+  weggehaald: die hielp niet. Openen werkt pas nadat je de melding hebt
+  bekeken; dat is een beperking van Google TV (Spotify doet hetzelfde).
+
+## 1.0.2
+
+* **Stoppen op de Nu aan het spelen-kaart werkt.** De kaart (de systeemapp
+  tvrecommendations) gold voor de afspeelbibliotheek als "niet vertrouwd" en
+  mocht alleen meekijken; zijn stopopdracht werd stilletjes genegeerd. Nu mag
+  elke bediening de speler bedienen.
+
+## 1.0.1
+
+* **Diagnose-logboek** (Instellingen): laat zien wat de Nu aan het
+  spelen-kaart en de remote naar de app sturen en waarom Android de app
+  afsloot, om problemen op de Shield zelf te kunnen onderzoeken.
+
+## 1.0.0
+
+De eerste echte versie van ShieldPlayer: een muziekspeler voor de Nvidia
+Shield in de stijl van het klassieke iTunes, te bedienen met de remote.
+
+* **Bibliotheek** – muziek van de Shield, USB-schijven en SD-kaarten
+  (MediaStore), plus gedeelde netwerkmappen (SMB). Wordt bewaard in een cache,
+  zodat de app meteen opent en op de achtergrond bijwerkt.
+* **Bladeren** – kolommen voor genre, artiest en album, een albumweergave met
+  hoezen, "Recent toegevoegd" en snel springen naar een letter (A–Z).
+* **Zoeken** – met een letterraster voor de remote of met een toetsenbord;
+  vindt artiesten, albums en nummers.
+* **Afspelen** – op de achtergrond doorspelen (Media3), shuffle en herhalen,
+  "Hierna" met volgende/later afspelen, en de mediatoetsen van de remote.
+* **Afspeellijsten** – zelf maken, aanvullen, ordenen, hernoemen en
+  verwijderen; de wachtrij bewaren als lijst; Android-afspeellijsten tonen.
+* **Android TV** – "Nu aan het spelen"-kaart op het startscherm met werkende
+  Openen- en Stoppen-knoppen.
+* **Bouwen** – ondertekende release-APK, en automatische builds en releases
+  via GitHub Actions.

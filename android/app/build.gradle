@@ -1,0 +1,92 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+// Versie komt uit package.json: "1.0.0" → versionName 1.0.0, versionCode 10000
+def appVersion = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json')).version
+def (vMajor, vMinor, vPatch) = appVersion.tokenize('.-')*.toInteger()
+
+// Ondertekenen van de release. De sleutel staat NOOIT in git: Gradle leest hem
+// uit android/keystore.properties (staat in .gitignore) of uit omgevings-
+// variabelen (voor een build-server). Zie README, "Release-APK".
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+def signingValue = { String key, String env -> signing.getProperty(key) ?: System.getenv(env) }
+def releaseStore = signingValue('storeFile', 'SHIELDPLAYER_KEYSTORE')
+
+android {
+    namespace = "io.github.ronnydi.shieldplayer"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.github.ronnydi.shieldplayer"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode vMajor * 10000 + vMinor * 100 + vPatch
+        versionName appVersion
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            if (releaseStore) {
+                storeFile = rootProject.file(releaseStore)
+                storePassword = signingValue('storePassword', 'SHIELDPLAYER_KEYSTORE_PASSWORD')
+                keyAlias = signingValue('keyAlias', 'SHIELDPLAYER_KEY_ALIAS')
+                keyPassword = signingValue('keyPassword', 'SHIELDPLAYER_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            // Eigen app-id: de testversie staat naast de echte op de Shield
+            // (naam "ShieldPlayer debug", zie src/debug/res).
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+        release {
+            // Geen R8-verkleining: smbj (SMB) en Bouncy Castle gebruiken
+            // reflectie. Pas aanzetten (met keep-regels) na testen op een Shield.
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (releaseStore) signingConfig = signingConfigs.release
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    // Native afspelen op de achtergrond: ExoPlayer + MediaSession (Media3)
+    implementation "androidx.media3:media3-exoplayer:1.11.1"
+    implementation "androidx.media3:media3-session:1.11.1"
+    implementation "androidx.media3:media3-exoplayer-hls:1.11.1" // internetradio via HLS (.m3u8)
+    // Netwerkmappen (SMB 2/3); BouncyCastle levert MD4 voor NTLM-aanmelding
+    implementation "com.hierynomus:smbj:0.15.0"
+    implementation "org.bouncycastle:bcprov-jdk18on:1.87"
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

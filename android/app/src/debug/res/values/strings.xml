@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Alleen voor de debugversie: andere naam, zodat je hem op de Shield herkent. -->
+<resources>
+    <string name="app_name">ShieldPlayer debug</string>
+    <string name="title_activity_main">ShieldPlayer debug</string>
+</resources>

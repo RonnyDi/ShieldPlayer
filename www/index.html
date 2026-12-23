@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShieldPlayer</title>
+  <script src="js/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!--
+    Layout in de geest van klassiek iTunes, maar dan op "10-foot"-formaat:
+    alles is ontworpen op 960 × 540 CSS-pixels (zo groot is een 1080p-scherm
+    in de Android-WebView van de Shield) en schaalt mee via rem.
+    Teksten komen uit js/i18n.js (data-i18n-attributen).
+  -->
+
+  <!-- ============ Bovenbalk: transport, LCD-display, modi ============ -->
+  <header id="topbar">
+    <div class="transport">
+      <button class="round-btn" data-act="prev" data-i18n-title="transport.previous">
+        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg>
+      </button>
+      <button class="round-btn large" data-act="play" data-i18n-title="transport.playPause">
+        <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <button class="round-btn" data-act="next" data-i18n-title="transport.next">
+        <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
+      </button>
+    </div>
+
+    <div class="display" data-act="nowplaying" data-i18n-title="transport.nowPlaying">
+      <div class="np-text"></div>
+      <div class="np-progress">
+        <span class="np-elapsed">0:00</span>
+        <div class="bar"><div class="bar-fill"></div></div>
+        <span class="np-remaining">0:00</span>
+      </div>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn" data-act="shuffle" data-i18n-title="transport.shuffle">
+        <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M3 7h3c4.5 0 6.5 10 11 10h3M3 17h3c1.7 0 3-1.4 4-3.2M13.8 10.2C14.8 8.4 16 7 17.5 7H20M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>
+      </button>
+      <button class="mode-btn" data-act="repeat" data-i18n-title="transport.repeat">
+        <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M4 12V9.5A2.5 2.5 0 0 1 6.5 7H19M16 4l3 3-3 3M20 12v2.5a2.5 2.5 0 0 1-2.5 2.5H5M8 20l-3-3 3-3"/></svg>
+        <span class="repeat-one">1</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ Hoofdgebied ============ -->
+  <div id="main">
+    <aside id="sidebar">
+      <div id="side-list" class="zone"></div>
+      <div id="artwork" class="artwork">
+        <div class="cover"></div>
+      </div>
+    </aside>
+
+    <section id="content">
+      <div id="browser">
+        <div class="column" id="col-artist">
+          <div class="col-header" data-i18n="columns.artists"></div>
+          <div class="col-list zone"></div>
+        </div>
+        <div class="column" id="col-album">
+          <div class="col-header" data-i18n="columns.albums"></div>
+          <div class="col-list zone"></div>
+        </div>
+        <div class="column songs" id="col-song">
+          <div class="col-header song-header"></div>
+          <div class="col-list zone"></div>
+          <div class="empty-list" hidden></div>
+        </div>
+      </div>
+
+      <!-- Albums: hoezenraster, en de albumpagina (zie js/albums-ui.js) -->
+      <div id="albums" hidden>
+        <div class="album-grid zone"></div>
+        <div class="album-detail" hidden>
+          <div class="ad-side">
+            <div class="cover"></div>
+            <div class="ad-title"></div>
+            <div class="ad-artist"></div>
+            <div class="ad-meta"></div>
+            <div class="ad-buttons">
+              <button class="push-btn primary" data-ad="play" data-i18n="albums.play"></button>
+              <button class="push-btn" data-ad="shuffle" data-i18n="albums.shuffle"></button>
+            </div>
+          </div>
+          <div class="column ad-tracks">
+            <div class="col-header" data-i18n="columns.songs"></div>
+            <div class="col-list zone"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zoeken: letterraster links, resultaten rechts (zie js/search-ui.js) -->
+      <div id="search" hidden>
+        <div class="search-pane">
+          <div class="search-query"><span class="icon icon-search"></span><span class="query-text"></span><span class="caret"></span><span class="query-placeholder" data-i18n="search.placeholder"></span></div>
+          <div class="search-keys"></div>
+        </div>
+        <div class="column search-results">
+          <div class="col-header" data-i18n="search.results"></div>
+          <div class="col-list zone"></div>
+          <div class="empty-list"></div>
+        </div>
+      </div>
+
+      <!-- Internetradio: menu | (letters bij Zoeken) | zenders -->
+      <div id="radio" hidden>
+        <div class="column radio-nav">
+          <div class="col-header" data-i18n="radio.title"></div>
+          <div class="col-list zone radio-menu"></div>
+        </div>
+        <div class="search-pane radio-search">
+          <div class="search-query"><span class="icon icon-search"></span><span class="query-text"></span><span class="caret"></span><span class="query-placeholder" data-i18n="radio.placeholder"></span></div>
+          <div class="search-keys"></div>
+        </div>
+        <div class="column radio-results">
+          <div class="col-header radio-crumb"></div>
+          <div class="col-list zone"></div>
+          <div class="empty-list"></div>
+          <div class="radio-credit" data-i18n="radio.credit"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ Statusbalk: samenvatting + uitleg van de afstandsbediening ============ -->
+  <footer id="statusbar">
+    <span id="status-summary"></span>
+    <span id="status-hints"></span>
+  </footer>
+
+  <!-- ============ Nu aan het spelen (volledig scherm, ook "screensaver") ============ -->
+  <div id="np-overlay" hidden>
+    <div class="np-backdrop"></div>
+    <div class="np-card">
+      <div class="cover large"></div>
+      <div class="np-info">
+        <div class="np-title"></div>
+        <div class="np-artist"></div>
+        <div class="np-album"></div>
+        <div class="np-progress big">
+          <span class="np-elapsed">0:00</span>
+          <div class="bar"><div class="bar-fill"></div></div>
+          <span class="np-remaining">0:00</span>
+        </div>
+        <div class="np-buttons">
+          <button class="mode-btn" data-act="shuffle">
+            <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M3 7h3c4.5 0 6.5 10 11 10h3M3 17h3c1.7 0 3-1.4 4-3.2M13.8 10.2C14.8 8.4 16 7 17.5 7H20M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>
+          </button>
+          <button class="round-btn" data-act="prev">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg>
+          </button>
+          <button class="round-btn large" data-act="play">
+            <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button class="round-btn" data-act="next">
+            <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
+          </button>
+          <button class="mode-btn" data-act="repeat">
+            <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M4 12V9.5A2.5 2.5 0 0 1 6.5 7H19M16 4l3 3-3 3M20 12v2.5a2.5 2.5 0 0 1-2.5 2.5H5M8 20l-3-3 3-3"/></svg>
+            <span class="repeat-one">1</span>
+          </button>
+        </div>
+        <div class="np-upnext"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Toestemming om muziek te lezen (alleen op de Shield) ============ -->
+  <div id="access" class="dialog" hidden>
+    <div class="dialog-card">
+      <div class="dialog-icon"></div>
+      <div class="dialog-title" data-i18n="access.title"></div>
+      <p class="access-text"></p>
+      <div class="dialog-buttons">
+        <button class="push-btn primary" data-access="allow"></button>
+        <button class="push-btn" data-access="later" data-i18n="access.notNow"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ A–Z: OK vasthouden in Artiesten of Albums ============ -->
+  <div id="letters" class="dialog" hidden>
+    <div class="dialog-card letters-card">
+      <div class="dialog-title" data-i18n="letters.title"></div>
+      <div class="letters-grid"></div>
+    </div>
+  </div>
+
+  <!-- ============ Netwerkmap (SMB) toevoegen of wijzigen ============ -->
+  <div id="share-form" class="dialog" hidden>
+    <div class="dialog-card form-card">
+      <div class="dialog-title"></div>
+      <label class="field" data-field="host">
+        <span class="field-label" data-i18n="net.host"></span>
+        <input name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" data-i18n-placeholder="net.hostHint">
+      </label>
+      <label class="field" data-field="share">
+        <span class="field-label" data-i18n="net.share"></span>
+        <input name="share" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" data-i18n-placeholder="net.shareHint">
+      </label>
+      <label class="field" data-field="path">
+        <span class="field-label" data-i18n="net.path"></span>
+        <input name="path" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" data-i18n-placeholder="net.optional">
+      </label>
+      <label class="field" data-field="username">
+        <span class="field-label" data-i18n="net.username"></span>
+        <input name="username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" data-i18n-placeholder="net.guest">
+      </label>
+      <label class="field" data-field="password">
+        <span class="field-label" data-i18n="net.password"></span>
+        <input name="password" type="password" autocomplete="off" enterkeyhint="done">
+      </label>
+      <div class="form-status"></div>
+      <div class="dialog-buttons form-buttons">
+        <button class="push-btn" data-form="test" data-i18n="net.test"></button>
+        <button class="push-btn primary" data-form="save" data-i18n="net.save"></button>
+        <button class="push-btn" data-form="cancel" data-i18n="net.cancel"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Naam voor een afspeellijst ============ -->
+  <div id="prompt" class="dialog" hidden>
+    <div class="dialog-card form-card">
+      <div class="dialog-title"></div>
+      <label class="field" data-field="name">
+        <span class="field-label" data-i18n="pl.name"></span>
+        <input name="name" type="text" autocomplete="off" spellcheck="false" enterkeyhint="done" maxlength="80">
+      </label>
+      <div class="dialog-buttons form-buttons prompt-buttons">
+        <button class="push-btn primary" data-prompt="ok"></button>
+        <button class="push-btn" data-prompt="cancel" data-i18n="net.cancel"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Optiemenu (OK ingedrukt houden) ============ -->
+  <div id="menu" hidden>
+    <div class="menu-card">
+      <div class="menu-title"></div>
+      <div class="menu-items"></div>
+    </div>
+  </div>
+</body>
+</html>
