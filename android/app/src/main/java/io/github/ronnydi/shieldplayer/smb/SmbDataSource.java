@@ -64,10 +64,14 @@ public final class SmbDataSource extends BaseDataSource {
 
         SmbConnections conns = SmbConnections.get();
         try {
+            // Een verbroken verbinding (NAS sliep of herstartte) bouwt
+            // SmbConnections zelf één keer opnieuw op.
             file = conns.open(cfg, path);
-        } catch (IOException first) {
-            conns.forget(cfg.id); // NAS sliep of herstartte: één keer opnieuw verbinden
-            file = conns.open(cfg, path);
+        } catch (IOException | RuntimeException e) {
+            conns.forget(cfg.id);
+            if (SmbConnections.isUnreachable(e)) throw new ShareUnavailableException("Netwerkmap niet bereikbaar: " + cfg.label(), e);
+            if (e instanceof IOException) throw (IOException) e;
+            throw new IOException(e);
         }
         long size = file.getFileInformation(FileStandardInformation.class).getEndOfFile();
         if (spec.position > size) throw new DataSourceException(PlaybackException.ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE);

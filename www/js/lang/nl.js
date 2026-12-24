@@ -225,4 +225,6 @@ export default {
   'cover.removed': 'Oorspronkelijke hoes teruggezet',
   'cover.credit': 'Hoezen: Cover Art Archive · MusicBrainz',
   'cover.choose': 'Kiezen',
+  'player.cantPlay': 'Kan "{title}" niet afspelen',
+  'player.shareOffline': 'Kan "{title}" niet afspelen: de netwerkmap is niet bereikbaar. Staat de server aan?',
 };

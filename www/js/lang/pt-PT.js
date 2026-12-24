@@ -225,4 +225,6 @@ export default {
   'cover.removed': 'Capa original reposta',
   'cover.credit': 'Capas: Cover Art Archive · MusicBrainz',
   'cover.choose': 'Escolher',
+  'player.cantPlay': 'Não é possível reproduzir «{title}»',
+  'player.shareOffline': 'Não é possível reproduzir «{title}»: a pasta de rede não está acessível. O servidor está ligado?',
 };

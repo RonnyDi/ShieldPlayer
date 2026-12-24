@@ -225,4 +225,6 @@ export default {
   'cover.removed': 'Pochette d’origine rétablie',
   'cover.credit': 'Pochettes : Cover Art Archive · MusicBrainz',
   'cover.choose': 'Choisir',
+  'player.cantPlay': 'Impossible de lire « {title} »',
+  'player.shareOffline': 'Impossible de lire « {title} » : le dossier réseau est inaccessible. Le serveur est-il allumé ?',
 };

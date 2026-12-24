@@ -1,5 +1,14 @@
 # Wijzigingen
 
+## 1.4.2
+
+* Staat een netwerkmap uit of is ze niet bereikbaar, dan meldt de app nu
+  binnen enkele seconden dat het nummer niet kan spelen en waarom. Voordien
+  gebeurde er minutenlang niets: de app wachtte zonder limiet op de server en
+  probeerde het daarna nog drie keer opnieuw.
+* Ook andere nummers die niet kunnen spelen (bijv. van een losgekoppelde
+  USB-schijf) geven nu een melding.
+
 ## 1.4.1
 
 * Netwerkmappen: verbinden lukte bij veel servers niet ("Connection reset",
