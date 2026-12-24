@@ -41,6 +41,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(MusicLibraryPlugin.class);
         registerPlugin(NativePlayerPlugin.class);
         registerPlugin(NetworkSharesPlugin.class);
+        registerPlugin(CoverArtPlugin.class);
         super.onCreate(savedInstanceState);
         current = new WeakReference<>(this);
         EdgeToEdge.enable(this);

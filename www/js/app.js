@@ -19,6 +19,7 @@ import { setupRadio } from './radio-ui.js';
 import { findStationTrack } from './radio.js';
 import { PlaylistStore } from './playlists.js';
 import { setupPlaylists } from './playlists-ui.js';
+import { setupCovers, applyCustomCovers } from './covers.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -445,10 +446,28 @@ albums = setupAlbums({
   showInBrowser,
   openLetters: (zoneId) => openLetters(zoneId),
   addToPlaylist: (tracks, label) => pls.addToMenu(tracks, label),
+  coverItems: (tr) => covers.menuItems(tr),
   toast: (m) => toast(m),
   updateSummary: () => updateSummary(),
   updateHints: () => updateHints(),
 });
+
+/* ================================================================ albumhoezen */
+
+const covers = setupCovers({
+  engine,
+  lib,
+  toast: (m) => toast(m),
+  repaint: (ids) => repaintCovers(ids),
+  updateHints: () => updateHints(),
+});
+
+/** Hoezen van deze nummers opnieuw tekenen, waar ze ook staan. */
+function repaintCovers(ids) {
+  for (const el of $$('.cover[data-for]')) {
+    if (ids.has(el.dataset.for)) paintCover(el, lib.byId.get(el.dataset.for) || player.current);
+  }
+}
 
 /* ================================================================ internetradio */
 
@@ -554,6 +573,7 @@ function openTrackMenu(tr, play, extra = []) {
     [t('pl.addTo'), () => pls.addToMenu([tr], tr.title)],
     [t('menu.goToArtist'), () => goTo(tr, false)],
     [t('menu.goToAlbum'), () => goTo(tr, true)],
+    ...covers.menuItems(tr),
     ...extra,
   ];
   openMenu(tr.title, opts);
@@ -663,6 +683,7 @@ function applySource(src) {
   };
   source = src;
   lib.setTracks(src.tracks);
+  applyCustomCovers(lib.tracks);
   playlists = src.playlists || [];
   resolveOwnLists();
   refreshSidebar();
@@ -865,9 +886,10 @@ function updateHints() {
     if (engine.zone.list.canJump) html += k(t('hint.holdArrows'), t('hint.perLetter'));
   }
   else if (z === 'prompt') html = k('▲', t('pl.name')) + k(t('hint.ok'), '') + k(t('hint.back'), t('hint.close'));
+  else if (z === 'coverpick') html = k('◀ ▶ ▲ ▼', '') + k(t('hint.ok'), t('cover.choose')) + k(t('hint.back'), t('hint.close'));
   else if (z === 'shareform') html = k(t('hint.ok'), t('hint.edit')) + k('▲ ▼', '') + k(t('hint.back'), t('hint.close'));
   else html = k('◀ ▶', '') + k(t('hint.ok'), '');
-  if (!['np', 'menu', 'access', 'letters', 'shareform', 'prompt', 'albumbtns', 'albumtracks'].includes(z) && !moving) html += k(t('hint.back'), '');
+  if (!['np', 'menu', 'access', 'letters', 'shareform', 'coverpick', 'prompt', 'albumbtns', 'albumtracks'].includes(z) && !moving) html += k(t('hint.back'), '');
   $('#status-hints').innerHTML = html;
 }
 
@@ -876,10 +898,11 @@ function updateHints() {
 let lastInput = performance.now();
 
 function onBack() {
+  if (!$('#menu').hidden) return closeMenu(); // ook boven het formulier van een netwerkmap
   if (pls.back()) return;
   if (net.back()) return;
+  if (covers.back()) return;
   if (!accessEl.hidden) return hideAccess();
-  if (!$('#menu').hidden) return closeMenu();
   if (!lettersEl.hidden) return closeLetters();
   if (!overlay.hidden) return closeNowPlaying();
   if (albums.back()) return;

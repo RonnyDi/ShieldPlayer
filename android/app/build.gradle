@@ -22,6 +22,9 @@ def releaseStore = signingValue('storeFile', 'SHIELDPLAYER_KEYSTORE')
 
 android {
     namespace = "io.github.ronnydi.shieldplayer"
+    buildFeatures {
+        buildConfig = true // BuildConfig.VERSION_NAME voor de User-Agent (WebFetch)
+    }
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "io.github.ronnydi.shieldplayer"

@@ -200,10 +200,13 @@
   <div id="share-form" class="dialog" hidden>
     <div class="dialog-card form-card">
       <div class="dialog-title"></div>
-      <label class="field" data-field="host">
-        <span class="field-label" data-i18n="net.host"></span>
-        <input name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" data-i18n-placeholder="net.hostHint">
-      </label>
+      <div class="host-row">
+        <label class="field" data-field="host">
+          <span class="field-label" data-i18n="net.host"></span>
+          <input name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" data-i18n-placeholder="net.hostHint">
+        </label>
+        <button class="push-btn find-btn" data-form="discover" data-i18n="net.discover"></button>
+      </div>
       <label class="field" data-field="share">
         <span class="field-label" data-i18n="net.share"></span>
         <input name="share" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" data-i18n-placeholder="net.shareHint">
@@ -241,6 +244,16 @@
         <button class="push-btn primary" data-prompt="ok"></button>
         <button class="push-btn" data-prompt="cancel" data-i18n="net.cancel"></button>
       </div>
+    </div>
+  </div>
+
+  <!-- ============ Albumhoes kiezen (Cover Art Archive) ============ -->
+  <div id="cover-picker" class="dialog" hidden>
+    <div class="dialog-card cover-card">
+      <div class="dialog-title"></div>
+      <div class="cover-choices"></div>
+      <div class="cover-status"></div>
+      <div class="cover-credit" data-i18n="cover.credit"></div>
     </div>
   </div>
 

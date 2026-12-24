@@ -7,7 +7,8 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * Een eenvoudige HTTP GET vanuit Android zelf, voor de internetradio:
+ * Een eenvoudige HTTP GET vanuit Android zelf, voor de internetradio en de
+ * albumhoezen (MusicBrainz, Cover Art Archive):
  * zenderlogo's (die vaak via http:// komen, wat de WebView niet toestaat) en
  * .pls/.m3u-afspeellijsten (zonder CORS-beperkingen). Volgt ook omleidingen
  * van http naar https en terug, wat HttpURLConnection zelf niet doet.
@@ -38,7 +39,8 @@ final class WebFetch {
             c.setInstanceFollowRedirects(false);
             c.setConnectTimeout(8000);
             c.setReadTimeout(10000);
-            c.setRequestProperty("User-Agent", "ShieldPlayer/1.0");
+            // MusicBrainz vraagt een herkenbare naam met versie en contactadres.
+            c.setRequestProperty("User-Agent", "ShieldPlayer/" + BuildConfig.VERSION_NAME + " (https://github.com/RonnyDi/ShieldPlayer)");
             try {
                 int code = c.getResponseCode();
                 if (code >= 300 && code < 400 && c.getHeaderField("Location") != null) {

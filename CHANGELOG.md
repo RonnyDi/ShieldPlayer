@@ -1,5 +1,17 @@
 # Wijzigingen
 
+## 1.4.0
+
+* **Servers zoeken** in het formulier voor een netwerkmap: de knop naast het
+  serverveld zoekt servers met gedeelde mappen (SMB) in je netwerk en vult het
+  gekozen adres in. Vindt NAS'en en Macs (Bonjour) en Windows-pc's (poort 445,
+  met de computernaam via NetBIOS).
+* **Albumhoes zoeken**: OK vasthouden op een album of nummer geeft "Albumhoes
+  zoeken". De app zoekt het album op MusicBrainz en toont de hoezen van de
+  Cover Art Archive; de gekozen hoes geldt voor het hele album, ook op de Nu
+  aan het spelen-kaart. "Oorspronkelijke hoes" zet het terug.
+* Het optiemenu verschijnt nu ook netjes boven een formulier.
+
 ## 1.3.1
 
 * **Open source**: de broncode staat nu onder de MIT-licentie in

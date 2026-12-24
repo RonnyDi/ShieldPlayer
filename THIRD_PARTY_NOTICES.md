@@ -15,8 +15,10 @@ licenses and copyright notices are reproduced below.
 | [Bouncy Castle](https://www.bouncycastle.org) (`bcprov-jdk18on`) | MD4 for NTLM sign-in on network folders | Bouncy Castle Licence (MIT-style) |
 
 The internet radio station list is fetched at runtime from
-[radio-browser.info](https://www.radio-browser.info); no station data is
-included in the app.
+[radio-browser.info](https://www.radio-browser.info), and album covers you
+search for come from [MusicBrainz](https://musicbrainz.org) and the
+[Cover Art Archive](https://coverartarchive.org); none of this data is included
+in the app.
 
 ---
 
