@@ -300,6 +300,8 @@ OK; it is stored on the Shield and used for the whole album, also on the
 Google TV card. **Use Original Cover** in the same menu puts the old one back.
 Only the album and artist name are sent to MusicBrainz.
 
+![Search Cover Art](docs/en/cover-art.png)
+
 ### Your own playlists
 
 * **New Playlist…** at the bottom of Playlists in the sidebar. A name is
