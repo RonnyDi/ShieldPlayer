@@ -20,6 +20,8 @@ export const testShare = (cfg) => plugin().test(cfg);
 export const saveShare = (cfg) => plugin().save(cfg);
 export const removeShare = (id) => plugin().remove({ id });
 export const scanShare = (id) => plugin().scan({ id });
+/** Servers met gedeelde mappen in het netwerk. @returns {Promise<Array<{host: string, name?: string}>>} */
+export const discoverServers = async () => (await plugin().discover()).servers || [];
 
 export async function getNetworkTracks() {
   if (!hasNetwork()) return [];

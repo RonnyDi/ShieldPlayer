@@ -22,13 +22,15 @@ iTunes. Fully controlled with the remote. Open source under the
 **Your music**
 * Music on the Shield itself, connected USB drives and SD cards.
 * Shared network folders (SMB), for example on a NAS or PC: add them with a
-  form, including a connection test and progress while scanning.
+  form that can find the servers in your network, including a connection test
+  and progress while scanning.
 * The library is remembered: the app opens instantly and updates in the
   background.
 
 **Browse and find**
 * Column view for genre, artist and album, with the songs below.
 * Album view with covers in a grid, and a page for each album.
+* Missing or wrong album cover? Search one on the Cover Art Archive.
 * "Recently Added" with your newest music.
 * Jump to a letter (A–Z) by holding an arrow.
 * Search with an on-screen letter grid or a keyboard; finds artists, albums
@@ -287,9 +289,16 @@ jumps per first letter of the artist.
   **Shuffle** buttons, and the songs. **Back** returns to the same cover in
   the grid.
 * **Hold OK** on a cover: Play Now, Shuffle, Play Next, Play Later (the whole
-  album), Go to Artist, or Jump to Letter.
+  album), Go to Artist, Search Cover Art, or Jump to Letter.
 
 ![Album page](docs/en/album.png)
+
+**Search Cover Art** (hold OK on an album or a song) looks the album up on
+[MusicBrainz](https://musicbrainz.org) and shows the covers from the
+[Cover Art Archive](https://coverartarchive.org). Choose one with the arrows and
+OK; it is stored on the Shield and used for the whole album, also on the
+Google TV card. **Use Original Cover** in the same menu puts the old one back.
+Only the album and artist name are sent to MusicBrainz.
 
 ### Your own playlists
 
@@ -364,7 +373,10 @@ Is your music on a NAS or in a shared Windows/macOS folder? In the sidebar
 under **Network**, choose **Add Network Folder…** and fill in:
 
 * **Server** – preferably the IP address, for example `192.168.1.20`
-  (computer names are not always found on Android)
+  (computer names are not always found on Android). Or press ▶ to
+  **Find servers**: after a few seconds you get a list of the servers with
+  shared folders in your network (NAS, Mac, Linux and Windows PCs); choose one
+  and its address is filled in
 * **Shared folder** – the name of the share, for example `Music`
 * **Subfolder** – optional, if the music is deeper inside the share
 * **User name / password** – leave empty for guest access
@@ -416,7 +428,8 @@ www/                 the app itself (this is what Capacitor packages)
   js/library.js      artists/albums/songs
   js/cache.js        library saved in IndexedDB (fast startup)
   js/player.js       <audio>, queue, shuffle, repeat, "Up Next"
-  js/network-ui.js   network folders: sidebar, menu and form
+  js/network-ui.js   network folders: sidebar, menu, form and finding servers
+  js/covers.js       searching album covers (MusicBrainz, Cover Art Archive)
   js/search-ui.js    search: letter grid and results
   js/albums-ui.js    albums as a cover grid + album page
   js/radio.js        internet radio: My stations, Recent, station guide (radio-browser.info)

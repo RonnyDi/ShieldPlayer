@@ -9,6 +9,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import io.github.ronnydi.shieldplayer.smb.ShareConfig;
 import io.github.ronnydi.shieldplayer.smb.ShareScanner;
+import io.github.ronnydi.shieldplayer.smb.ServerFinder;
 import io.github.ronnydi.shieldplayer.smb.ShareStore;
 import io.github.ronnydi.shieldplayer.smb.SmbConnections;
 import java.util.Set;
@@ -27,6 +28,7 @@ import org.json.JSONArray;
  *   remove({ id })
  *   scan({ id })                → start op de achtergrond; event "scan"
  *   getTracks()                 → { tracks: [...] } uit de opgeslagen indexen
+ *   discover()                  → { servers: [{ host, name? }] } servers met gedeelde mappen in het netwerk
  * Event "scan": { id, phase: walk|read|done|error, done, total, count?, code? }
  *
  * Een leeg wachtwoord bij een bestaande map betekent "ongewijzigd".
@@ -160,6 +162,23 @@ public class NetworkSharesPlugin extends Plugin {
             }
             JSObject ret = new JSObject();
             ret.put("tracks", all);
+            call.resolve(ret);
+        });
+    }
+
+    /** Servers met gedeelde mappen zoeken (duurt een paar seconden). */
+    @PluginMethod
+    public void discover(PluginCall call) {
+        network.execute(() -> {
+            JSArray arr = new JSArray();
+            for (ServerFinder.Server sv : ServerFinder.find(getContext())) {
+                JSObject o = new JSObject();
+                o.put("host", sv.host);
+                if (sv.name != null) o.put("name", sv.name);
+                arr.put(o);
+            }
+            JSObject ret = new JSObject();
+            ret.put("servers", arr);
             call.resolve(ret);
         });
     }

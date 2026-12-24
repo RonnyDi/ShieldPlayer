@@ -319,7 +319,8 @@ public final class ShareScanner {
         }
     }
 
-    private static void saveCover(byte[] img, java.io.File out) {
+    /** Hoes verkleind (hooguit 600 px) als JPEG opslaan; ook voor zelf gekozen hoezen (CoverArtPlugin). */
+    public static void saveCover(byte[] img, java.io.File out) {
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
         BitmapFactory.decodeByteArray(img, 0, img.length, o);
@@ -416,7 +417,7 @@ public final class ShareScanner {
         return n;
     }
 
-    static String sha1(String s) {
+    public static String sha1(String s) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-1");
             byte[] d = md.digest(s.getBytes(StandardCharsets.UTF_8));

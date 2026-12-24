@@ -13,13 +13,15 @@ de Shield-remote. Open source onder de [MIT-licentie](LICENSE).
 **Muziek inlezen**
 * Muziek van de Shield zelf, aangesloten USB-schijven en SD-kaarten.
 * Gedeelde netwerkmappen (SMB), bijvoorbeeld op een NAS of pc: toevoegen met
-  een formulier, met verbindingstest en voortgang tijdens het scannen.
+  een formulier dat de servers in je netwerk kan zoeken, met verbindingstest
+  en voortgang tijdens het scannen.
 * De bibliotheek wordt onthouden: de app opent meteen en werkt op de
   achtergrond bij.
 
 **Bladeren en vinden**
 * Kolomweergave voor genre, artiest en album, met de nummers eronder.
 * Albumweergave met hoezen in een raster, en per album een eigen pagina.
+* Ontbreekt een hoes of klopt ze niet? Zoek er een op de Cover Art Archive.
 * "Recent toegevoegd" met je nieuwste muziek.
 * Snel naar een letter springen (A–Z) door een pijltje vast te houden.
 * Zoeken met een letterraster op het scherm of met een toetsenbord; vindt
@@ -259,9 +261,17 @@ springt per beginletter van de artiest.
   **Afspelen** en **Shuffle**, en de nummers. **Terug** brengt je naar
   dezelfde hoes in het raster.
 * **OK vasthouden** op een hoes: Nu afspelen, Shuffle, Volgende afspelen,
-  Later afspelen (het hele album), Ga naar artiest, of Spring naar letter.
+  Later afspelen (het hele album), Ga naar artiest, Albumhoes zoeken, of
+  Spring naar letter.
 
 ![Albumpagina](docs/screenshot-album.png)
+
+**Albumhoes zoeken** (OK vasthouden op een album of nummer) zoekt het album op
+[MusicBrainz](https://musicbrainz.org) en toont de hoezen van de
+[Cover Art Archive](https://coverartarchive.org). Kies er een met de pijltjes
+en OK; ze wordt op de Shield bewaard en geldt voor het hele album, ook op de
+Google TV-kaart. **Oorspronkelijke hoes** in hetzelfde menu zet de oude terug.
+Alleen de naam van het album en de artiest gaan naar MusicBrainz.
 
 ### Eigen afspeellijsten
 
@@ -335,7 +345,10 @@ Staat je muziek op een NAS of in een gedeelde Windows-/macOS-map? Kies in de
 zijbalk onder **Netwerk** de optie **Netwerkmap toevoegen…** en vul in:
 
 * **Server** – bij voorkeur het IP-adres, bijvoorbeeld `192.168.1.20`
-  (computernamen worden op Android niet altijd gevonden)
+  (computernamen worden op Android niet altijd gevonden). Of druk op ▶ voor
+  **Servers zoeken**: na een paar seconden krijg je een lijst met de servers
+  met gedeelde mappen in je netwerk (NAS, Mac, Linux en Windows-pc's); kies
+  er een en het adres wordt ingevuld
 * **Gedeelde map** – de naam van de share, bijvoorbeeld `Muziek`
 * **Submap** – optioneel, als de muziek dieper in de share staat
 * **Gebruikersnaam / wachtwoord** – leeg laten voor gasttoegang
@@ -386,7 +399,8 @@ www/                 de app zelf (dit is wat Capacitor inpakt)
   js/library.js      artiesten/albums/nummers
   js/cache.js        bibliotheek bewaren in IndexedDB (snel opstarten)
   js/player.js       <audio>, wachtrij, shuffle, herhalen, "Hierna"
-  js/network-ui.js   netwerkmappen: zijbalk, menu en formulier
+  js/network-ui.js   netwerkmappen: zijbalk, menu, formulier en servers zoeken
+  js/covers.js       albumhoezen zoeken (MusicBrainz, Cover Art Archive)
   js/search-ui.js    zoeken: letterraster en resultaten
   js/albums-ui.js    albums als hoezenraster + albumpagina
   js/radio.js        internetradio: Mijn zenders, Recent, zendergids (radio-browser.info)

@@ -132,6 +132,7 @@ export function setupAlbums(app) {
       [t('menu.playLater'), () => { app.player.playLaterAll(songs); app.toast(t('toast.addedLater', { title: album.title })); }],
       [t('pl.addTo'), () => app.addToPlaylist(songs, album.title)],
       [t('menu.goToArtist'), () => app.showInBrowser({ artist: album.artist })],
+      ...app.coverItems(album.first),
       [t('albums.jumpLetter'), () => app.openLetters('albumgrid')],
     ]);
   }

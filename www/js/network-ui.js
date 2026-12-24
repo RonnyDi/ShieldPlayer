@@ -5,11 +5,12 @@
  *   voortgang van het scannen) en "Netwerkmap toevoegen…"
  * - OK op een map: menu met Opnieuw scannen / Wijzigen / Verwijderen
  * - formulier (#share-form) dat met de D-pad te bedienen is; OK op een veld
- *   opent het schermtoetsenbord
+ *   opent het schermtoetsenbord; "Servers zoeken" naast het serverveld zoekt
+ *   servers met gedeelde mappen in het netwerk en vult het gekozen adres in
  */
 import { t } from './i18n.js';
 import { FormZone } from './focus.js';
-import { hasNetwork, listShares, testShare, saveShare, removeShare, scanShare, onScan } from './sources/network.js';
+import { hasNetwork, listShares, testShare, saveShare, removeShare, scanShare, discoverServers, onScan } from './sources/network.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -125,7 +126,8 @@ export function setupNetwork(app) {
   /* ------------------------------------------------------------ formulier */
 
   const rows = () => [
-    ...FIELDS.map((f) => [$(`.field[data-field="${f}"]`, form)]),
+    [$('.field[data-field="host"]', form), $('.find-btn', form)],
+    ...FIELDS.slice(1).map((f) => [$(`.field[data-field="${f}"]`, form)]),
     $$('.form-buttons .push-btn', form),
   ];
 
@@ -175,6 +177,7 @@ export function setupNetwork(app) {
 
   async function onButton(what) {
     if (what === 'cancel') { closeForm(); return; }
+    if (what === 'discover') { discover(); return; }
     if (busy) return;
     busy = true;
     form.classList.add('busy');
@@ -200,7 +203,35 @@ export function setupNetwork(app) {
     }
   }
 
-  for (const b of $$('.form-buttons .push-btn', form)) {
+  /** "Servers zoeken": servers met gedeelde mappen tonen; de keuze vult het serverveld in. */
+  async function discover() {
+    if (busy) return;
+    busy = true;
+    form.classList.add('busy');
+    setStatus(t('net.discovering'), 'busy');
+    let servers = [];
+    try {
+      servers = await discoverServers();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      busy = false;
+      form.classList.remove('busy');
+    }
+    if (form.hidden) return; // intussen gesloten
+    if (!servers.length) { setStatus(t('net.noServers'), 'error'); return; }
+    setStatus('');
+    app.openMenu(t('net.serversFound', { count: servers.length }), servers.map((sv) => [
+      sv.name ? `${sv.name}  ·  ${sv.host}` : sv.host,
+      () => {
+        input('host').value = sv.host;
+        setStatus(t('net.serverChosen', { name: sv.name || sv.host }), 'ok');
+        zone.setPos(1); // door naar "Gedeelde map"
+      },
+    ]));
+  }
+
+  for (const b of $$('.form-buttons .push-btn, .find-btn', form)) {
     b.addEventListener('click', () => onButton(b.dataset.form));
   }
   for (const f of FIELDS) {
