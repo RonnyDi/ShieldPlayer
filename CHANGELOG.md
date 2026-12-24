@@ -1,5 +1,21 @@
 # Wijzigingen
 
+## 1.4.1
+
+* Netwerkmappen: verbinden lukte bij veel servers niet ("Connection reset",
+  "Broken pipe"). Opgelost:
+  * Servers die versleuteling (SMB3) eisen, weigerden elke aanmelding; de app
+    biedt nu versleuteling aan.
+  * Na één mislukte poging bleef de app een kapotte verbinding hergebruiken,
+    zodat ook alle volgende pogingen mislukten. Zo'n verbinding wordt nu
+    weggegooid en opnieuw opgebouwd.
+  * Elke poging gebruikte dezelfde client-identiteit, waardoor servers met
+    SMB 3.1.1 een tweede aanmelding weigerden. Elke map krijgt nu een eigen
+    verbinding.
+  * Weigert de server gasttoegang (Windows 11, de meeste NAS'en en Samba),
+    dan zegt de app dat nu duidelijk: vul gebruikersnaam en wachtwoord in.
+  * Gebruikersnaam mag ook in de vorm `PC\naam` of `DOMEIN\naam`.
+
 ## 1.4.0
 
 * **Servers zoeken** in het formulier voor een netwerkmap: de knop naast het

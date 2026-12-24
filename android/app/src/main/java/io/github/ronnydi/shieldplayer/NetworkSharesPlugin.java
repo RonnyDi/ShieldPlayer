@@ -144,7 +144,7 @@ public class NetworkSharesPlugin extends Plugin {
             } catch (Exception e) {
                 if (!cancelled.contains(id)) {
                     Logger.error(TAG, "Scannen mislukt", e);
-                    emit(id, "error", 0, 0, SmbConnections.errorCode(e));
+                    emit(id, "error", 0, 0, SmbConnections.errorCode(e, cfg.isGuest()));
                 }
             } finally {
                 scanning.remove(id);
@@ -223,7 +223,7 @@ public class NetworkSharesPlugin extends Plugin {
             r.put("files", files);
         } catch (Exception e) {
             r.put("ok", false);
-            r.put("code", SmbConnections.errorCode(e));
+            r.put("code", SmbConnections.errorCode(e, cfg.isGuest()));
             r.put("message", String.valueOf(e.getMessage()));
         }
         return r;

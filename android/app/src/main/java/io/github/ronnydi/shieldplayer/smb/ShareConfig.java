@@ -15,6 +15,11 @@ public class ShareConfig {
     public String password = "";
     public String domain = "";
 
+    /** Zonder gebruikersnaam meldt de app zich als gast aan. */
+    public boolean isGuest() {
+        return username == null || username.trim().isEmpty();
+    }
+
     /** Submap genormaliseerd naar SMB-notatie: "Muziek\Pop" (zonder voorloop-/achterloopteken). */
     public String rootPath() {
         String p = path == null ? "" : path.trim().replace('/', '\\');

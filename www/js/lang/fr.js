@@ -200,6 +200,7 @@ export default {
   'net.err.host': 'Serveur introuvable. Utilisez de préférence son adresse IP (p. ex. 192.168.1.20).',
   'net.err.connect': 'Connexion impossible. Le serveur est-il allumé et le partage de fichiers (SMB) activé ?',
   'net.err.auth': 'Nom d’utilisateur ou mot de passe incorrect.',
+  'net.err.guest': 'Ce serveur n’autorise pas l’accès invité. Saisissez le nom d’utilisateur et le mot de passe d’un compte du serveur (sous Windows : votre compte Windows ou l’adresse e-mail de votre compte Microsoft).',
   'net.err.share': 'Dossier partagé introuvable. Vérifiez le nom.',
   'net.err.path': 'Sous-dossier introuvable.',
   'net.err.denied': 'Cet utilisateur n’a pas accès à ce dossier.',

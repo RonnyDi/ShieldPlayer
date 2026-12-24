@@ -200,6 +200,7 @@ export default {
   'net.err.host': 'Servidor no encontrado. Mejor usa su dirección IP (p. ej. 192.168.1.20).',
   'net.err.connect': 'No se pudo conectar. ¿Está encendido el servidor y activado el uso compartido de archivos (SMB)?',
   'net.err.auth': 'Usuario o contraseña incorrectos.',
+  'net.err.guest': 'Este servidor no permite el acceso de invitado. Introduce el usuario y la contraseña de una cuenta del servidor (en Windows: tu cuenta de Windows o el correo de tu cuenta Microsoft).',
   'net.err.share': 'Carpeta compartida no encontrada. Revisa el nombre.',
   'net.err.path': 'Subcarpeta no encontrada.',
   'net.err.denied': 'Este usuario no tiene acceso a esta carpeta.',

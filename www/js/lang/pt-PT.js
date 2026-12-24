@@ -200,6 +200,7 @@ export default {
   'net.err.host': 'Servidor não encontrado. Utilize de preferência o endereço IP (p. ex. 192.168.1.20).',
   'net.err.connect': 'Não foi possível ligar. O servidor está ligado e a partilha de ficheiros (SMB) ativa?',
   'net.err.auth': 'Nome de utilizador ou palavra-passe incorretos.',
+  'net.err.guest': 'Este servidor não permite acesso de convidado. Introduza o utilizador e a palavra-passe de uma conta do servidor (no Windows: a sua conta do Windows ou o e-mail da sua conta Microsoft).',
   'net.err.share': 'Pasta partilhada não encontrada. Verifique o nome.',
   'net.err.path': 'Subpasta não encontrada.',
   'net.err.denied': 'Este utilizador não tem acesso a esta pasta.',

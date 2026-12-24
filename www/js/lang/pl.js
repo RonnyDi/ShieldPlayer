@@ -200,6 +200,7 @@ export default {
   'net.err.host': 'Nie znaleziono serwera. Najlepiej użyj adresu IP (np. 192.168.1.20).',
   'net.err.connect': 'Nie można połączyć. Czy serwer jest włączony, a udostępnianie plików (SMB) aktywne?',
   'net.err.auth': 'Nieprawidłowa nazwa użytkownika lub hasło.',
+  'net.err.guest': 'Ten serwer nie zezwala na dostęp gościa. Podaj nazwę użytkownika i hasło konta na serwerze (w Windows: konto Windows lub adres e-mail konta Microsoft).',
   'net.err.share': 'Nie znaleziono folderu udostępnionego. Sprawdź nazwę.',
   'net.err.path': 'Nie znaleziono podfolderu.',
   'net.err.denied': 'Ten użytkownik nie ma dostępu do tego folderu.',

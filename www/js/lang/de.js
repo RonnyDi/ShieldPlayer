@@ -200,6 +200,7 @@ export default {
   'net.err.host': 'Server nicht gefunden. Verwende am besten die IP-Adresse (z. B. 192.168.1.20).',
   'net.err.connect': 'Keine Verbindung möglich. Ist der Server an und die Dateifreigabe (SMB) aktiviert?',
   'net.err.auth': 'Benutzername oder Passwort falsch.',
+  'net.err.guest': 'Dieser Server erlaubt keinen Gastzugriff. Gib Benutzername und Passwort eines Kontos auf dem Server ein (bei Windows: dein Windows-Konto oder die E-Mail-Adresse deines Microsoft-Kontos).',
   'net.err.share': 'Freigabe nicht gefunden. Prüfe den Namen.',
   'net.err.path': 'Unterordner nicht gefunden.',
   'net.err.denied': 'Dieser Benutzer hat keinen Zugriff auf diesen Ordner.',
