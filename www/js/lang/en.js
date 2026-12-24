@@ -200,6 +200,7 @@ export default {
   'net.err.host': 'Server not found. Preferably use its IP address (e.g. 192.168.1.20).',
   'net.err.connect': 'Could not connect. Is the server on and is file sharing (SMB) enabled?',
   'net.err.auth': 'Wrong user name or password.',
+  'net.err.guest': 'This server does not allow guest access. Enter the user name and password of an account on the server (on Windows: your Windows account or Microsoft account e-mail).',
   'net.err.share': 'Shared folder not found. Check the name.',
   'net.err.path': 'Subfolder not found.',
   'net.err.denied': 'This user has no access to this folder.',

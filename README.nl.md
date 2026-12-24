@@ -351,7 +351,10 @@ zijbalk onder **Netwerk** de optie **Netwerkmap toevoegen…** en vul in:
   er een en het adres wordt ingevuld
 * **Gedeelde map** – de naam van de share, bijvoorbeeld `Muziek`
 * **Submap** – optioneel, als de muziek dieper in de share staat
-* **Gebruikersnaam / wachtwoord** – leeg laten voor gasttoegang
+* **Gebruikersnaam / wachtwoord** – van een account op de server. Windows 11
+  en de meeste NAS'en en Linux-servers (Samba) staan geen gasttoegang meer
+  toe; gebruik bij Windows je Windows-gebruikersnaam of het e-mailadres van je
+  Microsoft-account. Laat beide alleen leeg voor een share die gasten toelaat
 
 Druk OK op een veld om het schermtoetsenbord te openen; Enter springt naar het
 volgende veld. Met **Verbinding testen** zie je meteen of het werkt. Na

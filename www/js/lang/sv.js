@@ -200,6 +200,7 @@ export default {
   'net.err.host': 'Servern hittades inte. Använd helst IP-adressen (t.ex. 192.168.1.20).',
   'net.err.connect': 'Det gick inte att ansluta. Är servern på och fildelning (SMB) aktiverad?',
   'net.err.auth': 'Fel användarnamn eller lösenord.',
+  'net.err.guest': 'Servern tillåter inte gäståtkomst. Ange användarnamn och lösenord för ett konto på servern (i Windows: ditt Windows-konto eller e-postadressen till ditt Microsoft-konto).',
   'net.err.share': 'Den delade mappen hittades inte. Kontrollera namnet.',
   'net.err.path': 'Undermappen hittades inte.',
   'net.err.denied': 'Den här användaren har inte åtkomst till mappen.',

@@ -200,6 +200,7 @@ export default {
   'net.err.host': 'Server non trovato. Meglio usare il suo indirizzo IP (es. 192.168.1.20).',
   'net.err.connect': 'Impossibile connettersi. Il server è acceso e la condivisione file (SMB) è attiva?',
   'net.err.auth': 'Nome utente o password errati.',
+  'net.err.guest': 'Questo server non consente l’accesso guest. Inserisci nome utente e password di un account del server (su Windows: il tuo account Windows o l’e-mail del tuo account Microsoft).',
   'net.err.share': 'Cartella condivisa non trovata. Controlla il nome.',
   'net.err.path': 'Sottocartella non trovata.',
   'net.err.denied': 'Questo utente non ha accesso a questa cartella.',

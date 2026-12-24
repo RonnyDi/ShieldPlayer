@@ -200,6 +200,7 @@ export default {
   'net.err.host': 'Server niet gevonden. Gebruik bij voorkeur het IP-adres (bijv. 192.168.1.20).',
   'net.err.connect': 'Geen verbinding. Staat de server aan en is bestandsdeling (SMB) ingeschakeld?',
   'net.err.auth': 'Gebruikersnaam of wachtwoord klopt niet.',
+  'net.err.guest': 'Deze server staat geen gasttoegang toe. Vul de gebruikersnaam en het wachtwoord van een account op de server in (bij Windows: je Windows-account of het e-mailadres van je Microsoft-account).',
   'net.err.share': 'Gedeelde map niet gevonden. Controleer de naam.',
   'net.err.path': 'Submap niet gevonden.',
   'net.err.denied': 'Geen toegang tot deze map met deze gebruiker.',

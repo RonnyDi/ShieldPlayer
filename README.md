@@ -379,7 +379,10 @@ under **Network**, choose **Add Network Folder…** and fill in:
   and its address is filled in
 * **Shared folder** – the name of the share, for example `Music`
 * **Subfolder** – optional, if the music is deeper inside the share
-* **User name / password** – leave empty for guest access
+* **User name / password** – of an account on the server. Windows 11 and most
+  NAS and Linux (Samba) servers no longer allow guest access; on Windows use
+  your Windows user name or the e-mail address of your Microsoft account.
+  Leave both empty only for a share that allows guests
 
 Press OK on a field to open the on-screen keyboard; Enter jumps to the next
 field. **Test connection** shows right away whether it works. After **Save**,

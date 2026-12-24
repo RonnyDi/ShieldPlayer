@@ -269,6 +269,6 @@ export function setupNetwork(app) {
 }
 
 export function errorText(code, message = '') {
-  const known = ['host', 'connect', 'auth', 'share', 'path', 'denied', 'missing'];
+  const known = ['host', 'connect', 'auth', 'guest', 'share', 'path', 'denied', 'missing'];
   return known.includes(code) ? t(`net.err.${code}`) : t('net.err.other', { message: message || '?' });
 }
