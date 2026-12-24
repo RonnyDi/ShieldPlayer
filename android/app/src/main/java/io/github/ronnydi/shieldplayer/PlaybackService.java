@@ -22,7 +22,9 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.extractor.metadata.icy.IcyInfo;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
+import io.github.ronnydi.shieldplayer.smb.ShareUnavailableException;
 import io.github.ronnydi.shieldplayer.smb.ShieldDataSourceFactory;
+import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy;
 import androidx.media3.session.MediaSession;
 import androidx.media3.session.MediaSessionService;
 
@@ -67,7 +69,9 @@ public class PlaybackService extends MediaSessionService {
             .setSeekForwardIncrementMs(SEEK_MS)
             .setSeekBackIncrementMs(SEEK_MS)
             // Ook smb://-adressen (netwerkmappen) kunnen afspelen
-            .setMediaSourceFactory(new DefaultMediaSourceFactory(new ShieldDataSourceFactory(this)))
+            .setMediaSourceFactory(
+                new DefaultMediaSourceFactory(new ShieldDataSourceFactory(this)).setLoadErrorHandlingPolicy(new NoRetryWhenShareOffline())
+            )
             .build();
         exo.addListener(
             new Player.Listener() {
@@ -211,6 +215,21 @@ public class PlaybackService extends MediaSessionService {
                     .setAvailablePlayerCommands(MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS)
                     .build()
             );
+        }
+    }
+
+    /**
+     * Is een netwerkmap niet bereikbaar, dan niet nog drie keer opnieuw
+     * proberen (dat duurde minuten zonder dat er iets gebeurde), maar meteen
+     * een fout geven: de app meldt dan dat de netwerkmap offline is.
+     */
+    @OptIn(markerClass = UnstableApi.class)
+    private static final class NoRetryWhenShareOffline extends DefaultLoadErrorHandlingPolicy {
+
+        @Override
+        public long getRetryDelayMsFor(LoadErrorInfo info) {
+            if (ShareUnavailableException.isIn(info.exception)) return C.TIME_UNSET;
+            return super.getRetryDelayMsFor(info);
         }
     }
 }

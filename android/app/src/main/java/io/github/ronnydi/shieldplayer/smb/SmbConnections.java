@@ -58,6 +58,8 @@ public final class SmbConnections {
             // SMB3-versleuteling aanbieden: servers die ze verplichten
             // ("smb encrypt = required") weigeren anders elke aanmelding.
             .withEncryptData(true)
+            // Korte verbindingstijd: een server die uit staat snel melden.
+            .withSocketFactory(new QuickConnectSocketFactory())
             .build();
     }
 
@@ -169,10 +171,11 @@ public final class SmbConnections {
 
     public List<Entry> list(ShareConfig c, String dir) throws IOException {
         List<FileIdBothDirectoryInformation> infos;
+        boolean reused = hasConnection(c.id);
         try {
             infos = share(c).list(dir);
         } catch (IOException | RuntimeException e) {
-            if (!isTransportError(e)) throw e;
+            if (!reused || !isTransportError(e)) throw e;
             forget(c.id); // verbinding was stuk: één keer opnieuw
             infos = share(c).list(dir);
         }
@@ -191,10 +194,11 @@ public final class SmbConnections {
 
     /** Opent een bestand om te lezen. Zelf sluiten. */
     public File open(ShareConfig c, String path) throws IOException {
+        boolean reused = hasConnection(c.id);
         try {
             return openOnce(c, path);
         } catch (IOException | RuntimeException e) {
-            if (!isTransportError(e)) throw e;
+            if (!reused || !isTransportError(e)) throw e;
             forget(c.id);
             return openOnce(c, path);
         }
@@ -209,6 +213,16 @@ public final class SmbConnections {
             SMB2CreateDisposition.FILE_OPEN,
             null
         );
+    }
+
+    private synchronized boolean hasConnection(String id) {
+        return shares.containsKey(id);
+    }
+
+    /** Kan de server niet bereikt worden (in tegenstelling tot bv. een fout wachtwoord)? */
+    public static boolean isUnreachable(Throwable e) {
+        String code = errorCode(e);
+        return code.equals("host") || code.equals("connect");
     }
 
     public static String join(String dir, String name) {

@@ -225,4 +225,6 @@ export default {
   'cover.removed': 'Przywrócono oryginalną okładkę',
   'cover.credit': 'Okładki: Cover Art Archive · MusicBrainz',
   'cover.choose': 'Wybierz',
+  'player.cantPlay': 'Nie można odtworzyć „{title}”',
+  'player.shareOffline': 'Nie można odtworzyć „{title}”: folder sieciowy jest niedostępny. Czy serwer jest włączony?',
 };

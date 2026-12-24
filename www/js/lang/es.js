@@ -225,4 +225,6 @@ export default {
   'cover.removed': 'Portada original restaurada',
   'cover.credit': 'Portadas: Cover Art Archive · MusicBrainz',
   'cover.choose': 'Elegir',
+  'player.cantPlay': 'No se puede reproducir «{title}»',
+  'player.shareOffline': 'No se puede reproducir «{title}»: no se puede acceder a la carpeta de red. ¿Está encendido el servidor?',
 };

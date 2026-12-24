@@ -225,4 +225,6 @@ export default {
   'cover.removed': 'Ursprungligt omslag återställt',
   'cover.credit': 'Omslag: Cover Art Archive · MusicBrainz',
   'cover.choose': 'Välj',
+  'player.cantPlay': 'Det går inte att spela upp ”{title}”',
+  'player.shareOffline': 'Det går inte att spela upp ”{title}”: nätverksmappen kan inte nås. Är servern på?',
 };

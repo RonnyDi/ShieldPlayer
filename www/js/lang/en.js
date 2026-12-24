@@ -225,4 +225,6 @@ export default {
   'cover.removed': 'Original cover restored',
   'cover.credit': 'Cover art: Cover Art Archive · MusicBrainz',
   'cover.choose': 'Choose',
+  'player.cantPlay': 'Cannot play “{title}”',
+  'player.shareOffline': 'Cannot play “{title}”: the network folder is not reachable. Is the server switched on?',
 };

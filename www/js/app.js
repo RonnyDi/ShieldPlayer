@@ -827,7 +827,13 @@ function renderState() {
 }
 
 player.addEventListener('track', () => { renderDisplay(); renderNowPlaying(); songList.render(); search.renderRows(); radio.renderRows(); albums.renderPlaying(); renderTime(); });
-player.addEventListener('error', (e) => { if (player.current?.live) toast(t('radio.cantPlay'), 4000); });
+player.addEventListener('error', () => {
+  const tr = player.current;
+  if (!tr) return;
+  if (tr.live) toast(t('radio.cantPlay'), 4000);
+  else if (tr.source === 'smb') toast(t('player.shareOffline', { title: tr.title }), 6000);
+  else toast(t('player.cantPlay', { title: tr.title }), 5000);
+});
 player.addEventListener('time', renderTime);
 player.addEventListener('state', renderState);
 player.addEventListener('queue', () => {

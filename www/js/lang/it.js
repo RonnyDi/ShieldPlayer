@@ -225,4 +225,6 @@ export default {
   'cover.removed': 'Copertina originale ripristinata',
   'cover.credit': 'Copertine: Cover Art Archive · MusicBrainz',
   'cover.choose': 'Scegli',
+  'player.cantPlay': 'Impossibile riprodurre «{title}»',
+  'player.shareOffline': 'Impossibile riprodurre «{title}»: la cartella di rete non è raggiungibile. Il server è acceso?',
 };
