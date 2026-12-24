@@ -273,6 +273,8 @@ en OK; ze wordt op de Shield bewaard en geldt voor het hele album, ook op de
 Google TV-kaart. **Oorspronkelijke hoes** in hetzelfde menu zet de oude terug.
 Alleen de naam van het album en de artiest gaan naar MusicBrainz.
 
+![Albumhoes zoeken](docs/screenshot-albumhoes.png)
+
 ### Eigen afspeellijsten
 
 * **Nieuwe afspeellijst…** onderaan Afspeellijsten in de zijbalk. Er staat al
