@@ -9,7 +9,7 @@ Google TV** devices, with a classic, minimalist look in the style of the old
 iTunes. Fully controlled with the remote. Open source under the
 [MIT license](LICENSE).
 
-**[Download the latest version](https://github.com/RonnyDi/ShieldPlayer-releases/releases/latest)**
+**[Download the latest version](https://github.com/RonnyDi/ShieldPlayer/releases/latest)**
 
 ![Dark theme](docs/en/dark.png)
 
@@ -68,7 +68,7 @@ iTunes. Fully controlled with the remote. Open source under the
 
 **Install and update**
 * A signed APK is attached to each
-  [release](https://github.com/RonnyDi/ShieldPlayer-releases/releases); a new version
+  [release](https://github.com/RonnyDi/ShieldPlayer/releases); a new version
   installs as an update over the previous one.
 
 ## Installing
@@ -77,7 +77,7 @@ ShieldPlayer is not in the Play Store; you install the APK yourself.
 It needs Android 8.0 or newer.
 
 1. Download `ShieldPlayer-x.y.z.apk` from the
-   [latest release](https://github.com/RonnyDi/ShieldPlayer-releases/releases/latest).
+   [latest release](https://github.com/RonnyDi/ShieldPlayer/releases/latest).
 2. Get it onto the Shield, for example:
    * **Downloader app** (free in the Play Store): enter the address of the APK
      from the release page.

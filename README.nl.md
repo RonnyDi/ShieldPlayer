@@ -60,7 +60,7 @@ de Shield-remote. Open source onder de [MIT-licentie](LICENSE).
 
 **Installeren en updaten**
 * Een ondertekende APK staat bij de
-  [releases](https://github.com/RonnyDi/ShieldPlayer-releases/releases); een nieuwe
+  [releases](https://github.com/RonnyDi/ShieldPlayer/releases); een nieuwe
   versie installeert als update over de vorige.
 
 ## Techniek in het kort
