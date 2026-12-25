@@ -1,6 +1,6 @@
 {
   "name": "shieldplayer",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "An intuitive music player for the Nvidia Shield with a classic, minimal look.",
   "private": true,
   "type": "module",
