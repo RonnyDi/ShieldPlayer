@@ -220,7 +220,7 @@ class HtmlBackend {
     a.addEventListener('durationchange', () => player.emit('time'));
     a.addEventListener('play', () => player.emit('state'));
     a.addEventListener('pause', () => player.emit('state'));
-    a.addEventListener('error', () => { console.warn('Afspelen mislukt', a.error); player.emit('error'); });
+    a.addEventListener('error', () => { console.warn('Afspelen mislukt', a.error); player.errorCode = null; player.emit('error'); });
   }
 
   get playing() { return !this.audio.paused; }
@@ -298,7 +298,7 @@ class NativeBackend {
     const p = this.player;
     if (s.index >= 0 && s.index !== p.pos && p.queue[p.order[s.index]]?.id === s.mediaId) p.syncPos(s.index);
     this.nowPlayingFromStream(s);
-    if (s.error && s.error !== this.lastError) p.emit('error');
+    if (s.error && s.error !== this.lastError) { p.errorCode = s.error; p.emit('error'); }
     this.lastError = s.error || null;
     p.emit('state');
     p.emit('time');

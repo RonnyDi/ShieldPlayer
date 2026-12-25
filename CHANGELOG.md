@@ -1,5 +1,16 @@
 # Wijzigingen
 
+## 1.4.3
+
+* Nummers van een netwerkmap stopten na een paar minuten met de melding dat
+  de netwerkmap niet bereikbaar was. Oorzaak: de verbinding werd verbroken
+  zodra ze 30 seconden stil lag, en dat gebeurt tijdens het afspelen telkens
+  als de speler genoeg vooruit heeft geladen. Die limiet is weg.
+* Valt de verbinding toch weg tijdens het afspelen, dan opent de app het
+  bestand opnieuw en speelt verder op dezelfde plek.
+* "De netwerkmap is niet bereikbaar" verschijnt alleen nog als de server echt
+  niet antwoordt; andere fouten geven "Kan … niet afspelen".
+
 ## 1.4.2
 
 * Staat een netwerkmap uit of is ze niet bereikbaar, dan meldt de app nu

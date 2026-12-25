@@ -51,8 +51,12 @@ public final class SmbConnections {
     /** Per client een eigen config, en dus een eigen client-GUID voor de server. */
     private static SmbConfig newConfig() {
         return SmbConfig.builder()
+            // Wachttijd per verzoek aan de server. Bewust geen socket-timeout
+            // (withSoTimeout): smbj verbreekt dan de hele verbinding zodra die
+            // even stil ligt, en dat gebeurt tijdens het afspelen steeds als
+            // de speler genoeg vooruit heeft geladen. Nummers stopten daardoor
+            // na een paar minuten.
             .withTimeout(20, TimeUnit.SECONDS)
-            .withSoTimeout(30, TimeUnit.SECONDS)
             // Android's eigen crypto mist MD4 (nodig voor NTLM): BouncyCastle gebruiken.
             .withSecurityProvider(new BCSecurityProvider())
             // SMB3-versleuteling aanbieden: servers die ze verplichten

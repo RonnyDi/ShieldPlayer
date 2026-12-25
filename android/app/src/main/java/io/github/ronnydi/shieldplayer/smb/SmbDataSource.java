@@ -36,6 +36,10 @@ public final class SmbDataSource extends BaseDataSource {
     @Nullable
     private File file;
 
+    @Nullable
+    private ShareConfig cfg;
+
+    private String path = "";
     private long position;
     private long remaining;
     private boolean opened;
@@ -56,23 +60,14 @@ public final class SmbDataSource extends BaseDataSource {
     public long open(DataSpec spec) throws IOException {
         uri = spec.uri;
         transferInitializing(spec);
-        ShareConfig cfg = ShareStore.get(context, String.valueOf(spec.uri.getAuthority()));
+        cfg = ShareStore.get(context, String.valueOf(spec.uri.getAuthority()));
         if (cfg == null) throw new DataSourceException(PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND);
-        String path = String.valueOf(spec.uri.getPath());
-        while (path.startsWith("/")) path = path.substring(1);
-        path = path.replace('/', '\\');
-
-        SmbConnections conns = SmbConnections.get();
-        try {
-            // Een verbroken verbinding (NAS sliep of herstartte) bouwt
-            // SmbConnections zelf één keer opnieuw op.
-            file = conns.open(cfg, path);
-        } catch (IOException | RuntimeException e) {
-            conns.forget(cfg.id);
-            if (SmbConnections.isUnreachable(e)) throw new ShareUnavailableException("Netwerkmap niet bereikbaar: " + cfg.label(), e);
-            if (e instanceof IOException) throw (IOException) e;
-            throw new IOException(e);
-        }
+        String p = String.valueOf(spec.uri.getPath());
+        while (p.startsWith("/")) p = p.substring(1);
+        path = p.replace('/', '\\');
+        // Een verbroken verbinding (NAS sliep of herstartte) bouwt
+        // SmbConnections zelf één keer opnieuw op.
+        file = openFile(cfg, path);
         long size = file.getFileInformation(FileStandardInformation.class).getEndOfFile();
         if (spec.position > size) throw new DataSourceException(PlaybackException.ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE);
         position = spec.position;
@@ -89,7 +84,23 @@ public final class SmbDataSource extends BaseDataSource {
         if (remaining <= 0 || file == null) return C.RESULT_END_OF_INPUT;
         if (bufPos >= bufLen) {
             int want = (int) Math.min(BUFFER, remaining);
-            int n = file.read(buffer, position, 0, want);
+            int n;
+            try {
+                n = file.read(buffer, position, 0, want);
+            } catch (RuntimeException e) {
+                // smbj meldt leesfouten als RuntimeException (de speler zag dat
+                // als onherstelbaar). De verbinding viel weg (bijv. de server
+                // sloot een verbinding die even stil lag): het bestand opnieuw
+                // openen en verder lezen op dezelfde plek.
+                closeFile();
+                if (cfg == null) throw new IOException(e);
+                file = openFile(cfg, path);
+                try {
+                    n = file.read(buffer, position, 0, want);
+                } catch (RuntimeException again) {
+                    throw new IOException(again); // IOException: de speler probeert het dan opnieuw
+                }
+            }
             if (n <= 0) return C.RESULT_END_OF_INPUT;
             bufLen = n;
             bufPos = 0;
@@ -103,6 +114,29 @@ public final class SmbDataSource extends BaseDataSource {
         return n;
     }
 
+    /** Opent een bestand; een onbereikbare server wordt een ShareUnavailableException. */
+    private static File openFile(ShareConfig cfg, String path) throws IOException {
+        SmbConnections conns = SmbConnections.get();
+        try {
+            return conns.open(cfg, path);
+        } catch (IOException | RuntimeException e) {
+            conns.forget(cfg.id);
+            if (SmbConnections.isUnreachable(e)) throw new ShareUnavailableException("Netwerkmap niet bereikbaar: " + cfg.label(), e);
+            if (e instanceof IOException) throw (IOException) e;
+            throw new IOException(e);
+        }
+    }
+
+    private void closeFile() {
+        if (file == null) return;
+        try {
+            file.close();
+        } catch (Exception ignored) {
+            // verbinding al weg
+        }
+        file = null;
+    }
+
     @Nullable
     @Override
     public Uri getUri() {
@@ -112,14 +146,7 @@ public final class SmbDataSource extends BaseDataSource {
     @Override
     public void close() {
         uri = null;
-        if (file != null) {
-            try {
-                file.close();
-            } catch (Exception ignored) {
-                // verbinding al weg
-            }
-            file = null;
-        }
+        closeFile();
         if (opened) {
             opened = false;
             transferEnded();

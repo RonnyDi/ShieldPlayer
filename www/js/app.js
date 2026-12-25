@@ -831,7 +831,8 @@ player.addEventListener('error', () => {
   const tr = player.current;
   if (!tr) return;
   if (tr.live) toast(t('radio.cantPlay'), 4000);
-  else if (tr.source === 'smb') toast(t('player.shareOffline', { title: tr.title }), 6000);
+  // Alleen "niet bereikbaar" als de server echt niet antwoordde (ShareUnavailableException)
+  else if (tr.source === 'smb' && player.errorCode === 'ERROR_CODE_IO_NETWORK_CONNECTION_FAILED') toast(t('player.shareOffline', { title: tr.title }), 6000);
   else toast(t('player.cantPlay', { title: tr.title }), 5000);
 });
 player.addEventListener('time', renderTime);
